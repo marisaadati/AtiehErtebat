@@ -142,3 +142,72 @@
 @media (prefers-reduced-motion: reduce) {
   .sv-eco *, .sv-flow * { animation: none !important; transition: none !important; }
 }
+
+/* ==========================================================================
+   Livelier page palette (services page only — shared hero file untouched)
+   ========================================================================== */
+/* hero: deeper teal wash + teal visual panel */
+.sv-hero .ahs-box {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(87, 179, 183, .34), transparent 70%),
+    radial-gradient(35% 45% at 0% 100%, rgba(232, 145, 63, .14), transparent 70%),
+    radial-gradient(35% 45% at 100% 100%, rgba(87, 179, 183, .18), transparent 70%),
+    linear-gradient(180deg, #eef8f8 0%, #f7fbfb 55%, #fff 100%);
+  box-shadow: 0 0 0 1px #dcecec;
+}
+.sv-hero .ahs-box::before { background-image: linear-gradient(rgba(55, 125, 129, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(55, 125, 129, .16) 1px, transparent 1px); }
+.sv-hero .ahs-eyebrow { background: #fff; box-shadow: 0 0 0 1px rgba(55, 125, 129, .18); }
+.sv-hero .ahs-wave { stroke: rgba(55, 125, 129, .32); }
+.sv-hero .ahs-tab__dot { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(55, 125, 129, .3), 0 0 0 7px rgba(255, 255, 255, .7), 0 12px 26px -14px rgba(15, 58, 60, .5); }
+.sv-hero .ahs-tab__name { color: #4c5b5b; }
+.sv-hero .ahs-panel { box-shadow: 0 0 0 1px #dcecec, 0 30px 60px -36px rgba(15, 58, 60, .5); }
+.sv-hero .ahs-visual {
+  background:
+    radial-gradient(55% 55% at 50% 50%, rgba(113, 205, 208, .45), transparent 72%),
+    radial-gradient(45% 40% at 90% 95%, rgba(232, 145, 63, .35), transparent 70%),
+    linear-gradient(160deg, #3f9296, #26514f);
+}
+.sv-hero .ahs-visual::before { background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.2px); }
+.sv-hero .ahs-visual__ring--1 { border-color: rgba(255, 255, 255, .35); }
+.sv-hero .ahs-visual__ring--2 { border-color: rgba(255, 255, 255, .3); }
+.sv-hero .ahs-visual__pulse { border-color: #fff; }
+.sv-hero .ahs-visual__core { background: #fff; color: var(--at-btn); box-shadow: 0 0 0 7px rgba(255, 255, 255, .22), 0 20px 36px -16px rgba(0, 0, 0, .45); }
+.sv-hero .ahs-visual__num { color: rgba(255, 255, 255, .14); }
+.sv-hero .ahs-sat__line { background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 4px, transparent 4px 9px); }
+.sv-hero .ahs-sat__line::after { background: #fff; box-shadow: 0 0 8px #fff; }
+.sv-hero .ahs-sat:nth-child(2) .ahs-sat__line::after { background: #ffc58f; box-shadow: 0 0 8px var(--sv-amber); }
+.sv-hero .ahs-tag { box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .4); }
+.sv-hero .ahs-points li { background: var(--sv-mint-soft); box-shadow: none; color: var(--sv-deep); }
+.sv-hero .ahs-check { background: #fff; }
+
+/* ecosystem: dark map for contrast against the light list */
+.sv-map {
+  background:
+    radial-gradient(55% 45% at 50% 100%, rgba(113, 205, 208, .35), transparent 70%),
+    radial-gradient(40% 40% at 0% 0%, rgba(232, 145, 63, .18), transparent 70%),
+    linear-gradient(165deg, #2f6466, #1c3b3d);
+  box-shadow: 0 30px 60px -36px rgba(15, 58, 60, .7);
+}
+.sv-map::before { background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.2px); }
+.sv-edge { stroke: rgba(113, 205, 208, .45); }
+.sv-edge.is-on { stroke: #9be3e5; filter: drop-shadow(0 0 6px rgba(113, 205, 208, .9)); }
+.sv-map__ico { background: rgba(255, 255, 255, .08); color: #9be3e5; box-shadow: inset 0 0 0 1.5px rgba(155, 227, 229, .35); backdrop-filter: blur(2px); }
+.sv-map__name { color: rgba(227, 246, 247, .78); }
+.sv-map [data-node].is-on .sv-map__ico { background: #fff; color: var(--at-btn); box-shadow: 0 0 0 6px rgba(113, 205, 208, .22), 0 0 28px rgba(113, 205, 208, .55); }
+.sv-map [data-node].is-on .sv-map__name { color: #fff; }
+.sv-rel[aria-pressed="true"] { background: linear-gradient(90deg, #fff, var(--sv-mint-soft)); }
+.sv-rel__path b { color: var(--at-btn); font-weight: 600; }
+
+/* steps: tinted box, coloured icon tiles */
+.sv-flow__box {
+  background:
+    radial-gradient(45% 70% at 100% 0%, rgba(87, 179, 183, .32), transparent 70%),
+    radial-gradient(35% 60% at 0% 100%, rgba(232, 145, 63, .14), transparent 70%),
+    linear-gradient(160deg, #e7f4f4, #f4f9f9);
+  box-shadow: 0 0 0 1px #dcecec;
+}
+.sv-flow__title { color: var(--sv-deep); }
+.sv-step { box-shadow: 0 0 0 1px #e1eded, 0 16px 30px -26px rgba(15, 58, 60, .45); }
+.sv-step__ico { background: linear-gradient(160deg, var(--sv-mint-soft), #c9ecec); }
+.sv-step--4 .sv-step__ico { background: linear-gradient(160deg, #fdf1e5, #f9dcc0); color: var(--sv-amber-ink); }
+.sv-step.is-on .sv-step__ico { background: linear-gradient(160deg, var(--at-teal), var(--at-btn)); color: #fff; }
