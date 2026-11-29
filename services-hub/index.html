@@ -226,11 +226,11 @@
     <div class="sv-eco__grid" data-sv-eco>
       <div class="sv-map" aria-hidden="true">
         <svg class="sv-map__svg"></svg>
-            <span class="sv-map__node" data-node="content" style="--x:38%;--y:13%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-megaphone"/></svg></span><span class="sv-map__name">تولید محتوا</span></span>
-            <span class="sv-map__node" data-node="ai" style="--x:16%;--y:50%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-sparkles"/></svg></span><span class="sv-map__name">هوش مصنوعی</span></span>
-            <span class="sv-map__node" data-node="software" style="--x:50%;--y:50%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-code"/></svg></span><span class="sv-map__name">نرم‌افزار</span></span>
-            <span class="sv-map__node" data-node="render" style="--x:84%;--y:50%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-cube"/></svg></span><span class="sv-map__name">فست فارم</span></span>
-        <span class="sv-map__base" data-node="mobin"><span class="sv-map__ico"><svg class="ahs-icon"><use href="#ahs-i-server"/></svg></span><span class="sv-map__name">مرکز داده مبین<small>زیرساخت مشترک همه خدمات</small></span></span>
+            <span class="sv-map__node" data-node="content" style="--x:33%;--y:14%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-megaphone"/></svg></span><span class="sv-map__name">تولید محتوا</span></span>
+            <span class="sv-map__node" data-node="ai" style="--x:16%;--y:48%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-sparkles"/></svg></span><span class="sv-map__name">هوش مصنوعی</span></span>
+            <span class="sv-map__node" data-node="software" style="--x:50%;--y:48%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-code"/></svg></span><span class="sv-map__name">نرم‌افزار</span></span>
+            <span class="sv-map__node" data-node="render" style="--x:84%;--y:48%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-cube"/></svg></span><span class="sv-map__name">فست فارم</span></span>
+            <span class="sv-map__node" data-node="mobin" style="--x:50%;--y:86%"><span class="sv-map__ico"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-server"/></svg></span><span class="sv-map__name">مرکز داده مبین</span></span>
       </div>
       <ol class="sv-rels">
             <li><button class="sv-rel" type="button" data-edge="0" data-from="software" data-to="mobin" aria-pressed="true">
@@ -264,37 +264,52 @@
 </section>
 
 <section class="sv-flow" aria-labelledby="sv-flow-title">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="sv-i-pencil" viewBox="0 0 24 24"><path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></symbol>
+    <symbol id="sv-i-phone" viewBox="0 0 24 24"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></symbol>
+    <symbol id="sv-i-doc" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></symbol>
+    <symbol id="sv-i-rocket" viewBox="0 0 24 24"><path d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></symbol>
+  </svg>
   <div class="at-container">
     <div class="sv-flow__box" data-sv-flow>
       <div class="sv-flow__head">
-        <div>
-          <h2 class="sv-flow__title" id="sv-flow-title">از درخواست تا شروع کار</h2>
-          <p class="sv-flow__text">مسیر یکسان برای همه خدمات</p>
-        </div>
+        <h2 class="sv-flow__title" id="sv-flow-title">از درخواست تا شروع کار</h2>
+        <p class="sv-flow__text">مسیر یکسان برای همه خدمات</p>
         <a class="at-btn" href="#consult"><span class="at-btn__icon" aria-hidden="true"><img src="preview/theme/images/home-hero/icon-arrow-teal.png" width="32" height="32" alt=""></span><span class="at-btn__label">شروع با فرم مشاوره</span></a>
       </div>
       <ol class="sv-flow__list">
-        <span class="sv-flow__track" aria-hidden="true"><i></i></span>
-          <li class="sv-step is-on" data-sv-step>
-            <span class="sv-step__num" aria-hidden="true">۱</span>
-            <h3 class="sv-step__title">فرم مشاوره را تکمیل کنید</h3>
-            <p class="sv-step__text">نام، شماره تماس و توضیح کوتاهی از نیازتان را بنویسید؛ لازم نیست نام دقیق سرویس را بدانید.</p>
-          </li>
-          <li class="sv-step" data-sv-step>
-            <span class="sv-step__num" aria-hidden="true">۲</span>
-            <h3 class="sv-step__title">تماس کارشناس فنی</h3>
-            <p class="sv-step__text">کارشناسان فنی آتیه با شما تماس می‌گیرند و زیرساخت و نیاز مجموعه‌تان را بررسی می‌کنند.</p>
-          </li>
-          <li class="sv-step" data-sv-step>
-            <span class="sv-step__num" aria-hidden="true">۳</span>
-            <h3 class="sv-step__title">نیازسنجی و پیشنهاد</h3>
-            <p class="sv-step__text">بسته به خدمت: پلن پیشنهادی، پروپوزال فنی، فریم تست رایگان یا تقویم محتوایی برایتان آماده می‌شود.</p>
-          </li>
-          <li class="sv-step" data-sv-step>
-            <span class="sv-step__num" aria-hidden="true">۴</span>
-            <h3 class="sv-step__title">شروع همکاری</h3>
-            <p class="sv-step__text">پس از تایید شما، کار طبق برنامه و برآورد توافق‌شده شروع می‌شود.</p>
-          </li>
+        <li class="sv-step sv-step--1 is-on" data-sv-step>
+          <span class="sv-step__bar" aria-hidden="true"><i></i></span>
+          <span class="sv-step__ico" aria-hidden="true"><svg class="ahs-icon"><use href="#sv-i-pencil"/></svg></span>
+          <span class="sv-step__label">مرحله ۱</span>
+          <h3 class="sv-step__title">فرم مشاوره را تکمیل کنید</h3>
+          <p class="sv-step__text">نام، شماره تماس و توضیح کوتاهی از نیازتان را بنویسید؛ لازم نیست نام دقیق سرویس را بدانید.</p>
+          <span class="sv-step__link" aria-hidden="true"><svg class="ahs-icon"><use href="#ahs-i-prev"/></svg></span>
+        </li>
+        <li class="sv-step sv-step--2" data-sv-step>
+          <span class="sv-step__bar" aria-hidden="true"><i></i></span>
+          <span class="sv-step__ico" aria-hidden="true"><svg class="ahs-icon"><use href="#sv-i-phone"/></svg></span>
+          <span class="sv-step__label">مرحله ۲</span>
+          <h3 class="sv-step__title">تماس کارشناس فنی</h3>
+          <p class="sv-step__text">کارشناسان فنی آتیه با شما تماس می‌گیرند و زیرساخت و نیاز مجموعه‌تان را بررسی می‌کنند.</p>
+          <span class="sv-step__link" aria-hidden="true"><svg class="ahs-icon"><use href="#ahs-i-prev"/></svg></span>
+        </li>
+        <li class="sv-step sv-step--3" data-sv-step>
+          <span class="sv-step__bar" aria-hidden="true"><i></i></span>
+          <span class="sv-step__ico" aria-hidden="true"><svg class="ahs-icon"><use href="#sv-i-doc"/></svg></span>
+          <span class="sv-step__label">مرحله ۳</span>
+          <h3 class="sv-step__title">نیازسنجی و پیشنهاد</h3>
+          <p class="sv-step__text">بسته به خدمت: پلن پیشنهادی، پروپوزال فنی، فریم تست رایگان یا تقویم محتوایی برایتان آماده می‌شود.</p>
+          <span class="sv-step__link" aria-hidden="true"><svg class="ahs-icon"><use href="#ahs-i-prev"/></svg></span>
+        </li>
+        <li class="sv-step sv-step--4" data-sv-step>
+          <span class="sv-step__bar" aria-hidden="true"><i></i></span>
+          <span class="sv-step__ico" aria-hidden="true"><svg class="ahs-icon"><use href="#sv-i-rocket"/></svg></span>
+          <span class="sv-step__label">مرحله ۴</span>
+          <h3 class="sv-step__title">شروع همکاری</h3>
+          <p class="sv-step__text">پس از تایید شما، کار طبق برنامه و برآورد توافق‌شده شروع می‌شود.</p>
+          
+        </li>
       </ol>
     </div>
   </div>

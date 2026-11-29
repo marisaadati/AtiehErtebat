@@ -25,11 +25,7 @@
       svg.innerHTML = '';
       paths = rels.map(function (b) {
         var from = node(b.dataset.from), to = node(b.dataset.to);
-        var a = center(from, 'bottom'), z;
-        if (b.dataset.to === 'mobin') { // straight down onto the shared base
-          var base = to.getBoundingClientRect(), m = map.getBoundingClientRect();
-          z = { x: a.x, y: base.top - m.top };
-        } else z = center(to, 'top');
+        var a = center(from, 'bottom'), z = center(to, 'top');
         var my = (a.y + z.y) / 2;
         var p = document.createElementNS(SVG, 'path');
         p.setAttribute('d', 'M' + a.x + ' ' + a.y + ' C' + a.x + ' ' + my + ' ' + z.x + ' ' + my + ' ' + z.x + ' ' + z.y);
@@ -88,21 +84,33 @@
     draw(); restart(); requestAnimationFrame(animatePacket);
   });
 
-  /* ---------- steps: progress walks through the four steps ---------- */
+  /* ---------- steps: each card fills its bar, then hands over to the next ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-sv-flow]'), function (root) {
     var steps = Array.prototype.slice.call(root.querySelectorAll('[data-sv-step]'));
-    var track = root.querySelector('.sv-flow__track');
-    var i = 0, visible = false;
+    var DUR = 3200, i = 0, start = performance.now(), visible = false, paused = false;
     function set(k) {
-      i = k;
-      steps.forEach(function (s, j) { s.classList.toggle('is-on', j === k); s.classList.toggle('is-done', j < k); });
-      track.style.setProperty('--p', (k / (steps.length - 1)).toFixed(3));
+      i = k; start = performance.now();
+      steps.forEach(function (s, j) {
+        s.classList.toggle('is-on', j === k); s.classList.toggle('is-done', j < k);
+        s.querySelector('.sv-step__bar i').style.setProperty('--p', j < k ? 1 : 0);
+      });
     }
-    set(reduce ? steps.length - 1 : 0);
-    if (reduce) return;
+    if (reduce) { steps.forEach(function (s) { s.classList.add('is-done'); }); return; }
+    set(0);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: .35 }).observe(root);
     else visible = true;
-    setInterval(function () { if (visible) set((i + 1) % steps.length); }, 2800);
-    steps.forEach(function (s, j) { s.addEventListener('mouseenter', function () { set(j); }); });
+    steps.forEach(function (s, j) {
+      s.addEventListener('mouseenter', function () { set(j); paused = true; });
+      s.addEventListener('mouseleave', function () { paused = false; start = performance.now(); });
+    });
+    (function tick(now) {
+      if (!visible || paused) start = now - (parseFloat(steps[i].querySelector('.sv-step__bar i').style.getPropertyValue('--p')) || 0) * DUR;
+      else {
+        var p = Math.min((now - start) / DUR, 1);
+        steps[i].querySelector('.sv-step__bar i').style.setProperty('--p', p.toFixed(3));
+        if (p >= 1) set((i + 1) % steps.length);
+      }
+      requestAnimationFrame(tick);
+    })(performance.now());
   });
 })();
