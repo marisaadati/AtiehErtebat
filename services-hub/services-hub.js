@@ -15,7 +15,8 @@
     function center(el, edge) { // edge: 'top' | 'bottom' | 'center'
       var m = map.getBoundingClientRect(), r = (el.querySelector('.sv-map__ico') || el).getBoundingClientRect();
       var x = r.left + r.width / 2 - m.left, y = r.top + r.height / 2 - m.top;
-      if (edge === 'bottom') y = r.bottom - m.top + 2;
+      // leave from below the node's name so lines never cross the label
+      if (edge === 'bottom') y = el.getBoundingClientRect().bottom - m.top + 6;
       if (edge === 'top') y = r.top - m.top - 2;
       return { x: x, y: y };
     }

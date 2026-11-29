@@ -110,9 +110,9 @@
   background: #fff; color: var(--at-btn); box-shadow: 0 0 0 1px var(--at-line), 0 6px 14px -8px rgba(15, 58, 60, .4);
 }
 .sv-step__link .ahs-icon { width: 15px; height: 15px; stroke-width: 2.2; }
-.sv-step--1 .sv-step__link { top: 50%; inset-inline-end: -33px; margin-top: -15px; }
+.sv-step--1 .sv-step__link { top: 50%; inset-inline-end: -33px; margin-top: -15px; transform: rotate(180deg); }
 .sv-step--2 .sv-step__link { bottom: -29px; left: 50%; margin-left: -15px; transform: rotate(90deg); }
-.sv-step--3 .sv-step__link { top: 50%; inset-inline-start: -33px; margin-top: -15px; transform: rotate(180deg); }
+.sv-step--3 .sv-step__link { top: 50%; inset-inline-start: -33px; margin-top: -15px; }
 .sv-step.is-done .sv-step__link, .sv-step.is-on .sv-step__link { color: #fff; background: var(--at-teal); box-shadow: none; }
 
 /* ---------- preview banner (not for production) ---------- */
