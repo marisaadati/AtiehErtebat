@@ -20,6 +20,11 @@
       $('n').textContent = n; $('n2').textContent = fa(i + 1);
       $('k').textContent = s.k; $('name').textContent = s.name; $('text').textContent = s.text;
       $('href').setAttribute('href', s.href);
+      // optional per-service secondary button: { "cta2": { "label": "...", "href": "#consult" } }
+      var c2 = $('cta2');
+      if (c2 && s.cta2) { c2.setAttribute('href', s.cta2.href); c2.querySelector('[data-ahs="cta2-label"]').textContent = s.cta2.label; }
+      var c1 = $('cta1-label');
+      if (c1 && s.cta1) c1.textContent = s.cta1;
       $('icon').setAttribute('href', '#ahs-i-' + s.icon);
       $('points').innerHTML = s.points.map(function (p) {
         return '<li><span class="ahs-check"><svg class="ahs-icon" aria-hidden="true"><use href="#ahs-i-check"/></svg></span>' + esc(p) + '</li>';

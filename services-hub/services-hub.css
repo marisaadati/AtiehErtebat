@@ -1,0 +1,152 @@
+/* ==========================================================================
+   /services/ hub — page sections after the hero (prefix sv-)
+   Hero = shared spotlight component (hero/home-hero-v3.css, prefix ahs-).
+   Header, .home-consult and footer keep their existing theme styles.
+   ========================================================================== */
+.site-main--services {
+  --sv-mint: #71cdd0;
+  --sv-mint-soft: #e3f6f7;
+  --sv-deep: #316466;
+  --sv-amber: #e8913f;
+  --sv-amber-ink: #c9722a;
+}
+.site-main--services > section + section { margin-top: clamp(64px, 6.25vw, 96px); }
+.site-main--services > .home-consult { margin-top: clamp(64px, 6.25vw, 96px); }
+.sv-hero { padding-top: clamp(16px, 2vw, 32px); }
+
+/* ---------- ecosystem ---------- */
+.sv-eco__grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: stretch;
+}
+.sv-map {
+  position: relative; min-height: 440px; border-radius: 32px; direction: ltr; overflow: hidden;
+  background:
+    radial-gradient(50% 45% at 50% 100%, rgba(113, 205, 208, .22), transparent 70%),
+    radial-gradient(35% 35% at 10% 0%, rgba(232, 145, 63, .07), transparent 70%),
+    linear-gradient(180deg, #fff, var(--at-soft));
+  box-shadow: 0 0 0 1px var(--at-line);
+}
+.sv-map::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(55, 125, 129, .16) 1px, transparent 1.2px); background-size: 20px 20px;
+  mask-image: linear-gradient(180deg, transparent, #000 40%, #000 70%, transparent);
+}
+.sv-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sv-edge { fill: none; stroke: rgba(55, 125, 129, .4); stroke-width: 2; stroke-dasharray: 5 8; animation: sv-dash 1.4s linear infinite; transition: stroke .3s ease, stroke-width .3s ease, opacity .3s ease; }
+.sv-edge.is-on { stroke: var(--at-teal); stroke-width: 2.5; stroke-dasharray: none; animation: none; filter: drop-shadow(0 0 4px rgba(87, 179, 183, .6)); }
+.sv-map.has-on .sv-edge:not(.is-on) { opacity: .7; }
+@keyframes sv-dash { to { stroke-dashoffset: -28; } }
+.sv-packet { fill: var(--sv-amber); filter: drop-shadow(0 0 5px rgba(232, 145, 63, .9)); }
+
+.sv-map__node {
+  position: absolute; left: var(--x); top: var(--y); z-index: 1; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 10px; direction: rtl;
+}
+.sv-map__ico {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: #fff; color: var(--at-btn);
+  box-shadow: inset 0 0 0 1.5px rgba(55, 125, 129, .2), 0 14px 28px -18px rgba(15, 58, 60, .5);
+  transition: background-color .3s ease, color .3s ease, transform .4s var(--at-ease), box-shadow .3s ease;
+}
+.sv-map__ico .ahs-icon { width: 28px; height: 28px; }
+.sv-map__name { color: var(--at-muted); font-size: 15px; font-weight: 500; white-space: nowrap; transition: color .3s ease; }
+.sv-map [data-node].is-on .sv-map__ico { background: var(--at-btn); color: #fff; transform: scale(1.06); box-shadow: 0 0 0 6px rgba(87, 179, 183, .16), 0 6px 14px -8px rgba(55, 125, 129, .6); }
+.sv-map [data-node].is-on .sv-map__name { color: var(--at-ink); font-weight: 700; }
+
+.sv-map__base {
+  position: absolute; left: 6%; right: 6%; bottom: 7%; z-index: 1; direction: rtl;
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 20px;
+  background: #fff; box-shadow: 0 0 0 1px var(--at-line), 0 18px 36px -24px rgba(15, 58, 60, .45);
+  transition: box-shadow .3s ease;
+}
+.sv-map__base .sv-map__ico { width: 52px; height: 52px; border-radius: 16px; }
+.sv-map__base .sv-map__ico .ahs-icon { width: 24px; height: 24px; }
+.sv-map__base .sv-map__name { display: grid; color: var(--at-ink); font-weight: 700; font-size: 16px; line-height: 1.6; }
+.sv-map__base small { color: var(--at-muted); font-size: 13px; font-weight: 400; }
+.sv-map__base.is-on { box-shadow: 0 0 0 1.5px var(--at-teal), 0 18px 36px -24px rgba(55, 125, 129, .55); }
+.sv-map__base.is-on .sv-map__name { font-weight: 800; }
+.sv-map__base::after { /* server LEDs */
+  content: ""; margin-inline-start: auto; width: 44px; height: 8px;
+  background: radial-gradient(circle, var(--at-teal) 3px, transparent 3.5px) 0 0 / 14px 8px repeat-x;
+  animation: sv-led 1.8s steps(3) infinite;
+}
+@keyframes sv-led { 50% { opacity: .35; } }
+
+.sv-rels { display: grid; gap: 10px; align-content: center; margin: 0; padding: 0; list-style: none; }
+.sv-rel {
+  position: relative; display: grid; gap: 4px; width: 100%; padding: 16px 20px; padding-inline-start: 24px; border: 0; border-radius: 20px;
+  background: #fff; color: inherit; font: inherit; text-align: start; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--at-line); transition: box-shadow .3s ease, transform .3s var(--at-ease);
+}
+.sv-rel::before { content: ""; position: absolute; inset-inline-start: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--at-teal); opacity: 0; transition: opacity .3s ease; }
+.sv-rel__path { display: inline-flex; align-items: center; gap: 6px; color: var(--at-muted); font-size: 13px; }
+.sv-rel__path b { font-weight: 500; }
+.sv-rel__path .ahs-icon { width: 14px; height: 14px; stroke-width: 2; color: var(--sv-amber); }
+.sv-rel__title { color: var(--at-ink); font-size: 17px; font-weight: 600; line-height: 1.6; }
+.sv-rel__text { overflow: hidden; color: var(--at-muted); font-size: 15px; line-height: 1.9; max-height: 0; opacity: 0; transition: max-height .35s var(--at-ease), opacity .3s ease; }
+.sv-rel:hover { box-shadow: 0 0 0 1px rgba(87, 179, 183, .45); }
+.sv-rel[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--at-teal), 0 16px 32px -24px rgba(55, 125, 129, .55); }
+.sv-rel[aria-pressed="true"]::before { opacity: 1; }
+.sv-rel[aria-pressed="true"] .sv-rel__text { max-height: 90px; opacity: 1; }
+.sv-rel:focus-visible { outline: 2px solid var(--at-ink); outline-offset: 3px; }
+
+/* ---------- steps ---------- */
+.sv-flow__box {
+  position: relative; overflow: hidden; padding: clamp(28px, 3.5vw, 56px); border-radius: 40px;
+  background:
+    radial-gradient(45% 60% at 100% 0%, rgba(113, 205, 208, .28), transparent 70%),
+    linear-gradient(160deg, var(--sv-deep), #24494b);
+  color: #fff;
+}
+.sv-flow__box::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 40px 40px; mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.sv-flow__head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; margin-bottom: clamp(28px, 3vw, 48px); }
+.sv-flow__title { margin: 0; color: #fff; font-size: clamp(22px, 1.4vw + 4px, 26px); font-weight: 600; line-height: 1.6; }
+.sv-flow__text { margin: 4px 0 0; color: rgba(227, 246, 247, .8); font-size: 16px; }
+.sv-flow__box .at-btn { background: #fff; border-color: #fff; color: var(--at-btn); }
+.sv-flow__box .at-btn .at-btn__icon { background: var(--at-btn); box-shadow: 0 0 0 2px var(--sv-deep); }
+.sv-flow__box .at-btn .at-btn__icon img { filter: brightness(0) invert(1); }
+.sv-flow__box .at-btn:hover, .sv-flow__box .at-btn:focus-visible { background: var(--sv-mint-soft); border-color: var(--sv-mint-soft); box-shadow: none; }
+.sv-flow__box .at-btn:focus-visible { outline-color: #fff; }
+
+.sv-flow__list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.sv-flow__track { position: absolute; top: 23px; inset-inline: 24px calc(25% - 24px + 24px); height: 2px; background: rgba(255, 255, 255, .16); }
+.sv-flow__track { inset-inline-start: 24px; inset-inline-end: calc((100% - 72px) / 4 + 24px - 24px); }
+.sv-flow__track i { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--p, 0) * 100%); background: linear-gradient(270deg, var(--sv-mint), var(--sv-amber)); transition: width .6s var(--at-ease); }
+.sv-step { position: relative; }
+.sv-step__num {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 50%;
+  background: #24494b; color: #fff; font-size: 18px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3), 0 0 0 6px #2b5557;
+  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.sv-step.is-done .sv-step__num { background: var(--sv-mint); color: var(--sv-deep); box-shadow: 0 0 0 6px #2b5557; }
+.sv-step.is-on .sv-step__num { background: #fff; color: var(--sv-deep); box-shadow: 0 0 0 6px rgba(113, 205, 208, .3), 0 0 0 12px rgba(232, 145, 63, .14); }
+.sv-step__title { margin: 0 0 6px; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.6; }
+.sv-step__text { margin: 0; color: rgba(227, 246, 247, .75); font-size: 15px; line-height: 1.95; }
+.sv-step.is-on .sv-step__text { color: rgba(255, 255, 255, .95); }
+
+/* ---------- preview banner (not for production) ---------- */
+.pv-banner { padding: 6px 12px; background: #316466; color: #e3f6f7; font-size: 13px; text-align: center; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 991.98px) {
+  .sv-eco__grid { grid-template-columns: minmax(0, 1fr); }
+  .sv-map { min-height: 360px; }
+  .sv-flow__list { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .sv-flow__track { top: 24px; bottom: 24px; inset-inline-start: 23px; inset-inline-end: auto; width: 2px; height: auto; }
+  .sv-flow__track i { inset-inline: 0; inset-block-start: 0; width: auto; height: calc(var(--p, 0) * 100%); background: linear-gradient(180deg, var(--sv-mint), var(--sv-amber)); transition-property: height; }
+  .sv-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; }
+  .sv-step__num { grid-row: span 2; margin: 0; }
+}
+@media (max-width: 575.98px) {
+  .sv-map { min-height: 320px; border-radius: 24px; }
+  .sv-map__ico { width: 48px; height: 48px; border-radius: 15px; }
+  .sv-map__ico .ahs-icon { width: 22px; height: 22px; }
+  .sv-map__name { font-size: 13px; }
+  .sv-map__base { padding: 10px 12px; gap: 10px; }
+  .sv-map__base .sv-map__ico { width: 42px; height: 42px; }
+  .sv-map__base .sv-map__name { font-size: 15px; }
+  .sv-flow__box { border-radius: 28px; padding: 26px 20px; }
+  .sv-flow__head .at-btn { width: calc(100% - 8px); justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-eco *, .sv-flow * { animation: none !important; transition: none !important; }
+}
