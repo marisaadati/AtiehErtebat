@@ -83,7 +83,7 @@
 .sv-flow__text { margin: 8px 0 26px; color: var(--at-muted); font-size: 16px; line-height: 2; }
 
 .sv-flow__list {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "s1 s2" "s4 s3"; gap: 28px 36px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "s1 s2" "s4 s3"; gap: 48px 40px;
   margin: 0; padding: 0; list-style: none;
 }
 .sv-step--1 { grid-area: s1; } .sv-step--2 { grid-area: s2; } .sv-step--3 { grid-area: s3; } .sv-step--4 { grid-area: s4; }
@@ -110,9 +110,9 @@
   background: #fff; color: var(--at-btn); box-shadow: 0 0 0 1px var(--at-line), 0 6px 14px -8px rgba(15, 58, 60, .4);
 }
 .sv-step__link .ahs-icon { width: 15px; height: 15px; stroke-width: 2.2; }
-.sv-step--1 .sv-step__link { top: 50%; inset-inline-end: -33px; margin-top: -15px; transform: rotate(180deg); }
-.sv-step--2 .sv-step__link { bottom: -29px; left: 50%; margin-left: -15px; transform: rotate(90deg); }
-.sv-step--3 .sv-step__link { top: 50%; inset-inline-start: -33px; margin-top: -15px; }
+.sv-step--1 .sv-step__link { top: 50%; inset-inline-end: -35px; margin-top: -15px; transform: rotate(180deg); }
+.sv-step--2 .sv-step__link { bottom: -39px; left: 50%; margin-left: -15px; transform: rotate(90deg); }
+.sv-step--3 .sv-step__link { top: 50%; inset-inline-start: -35px; margin-top: -15px; }
 .sv-step.is-done .sv-step__link, .sv-step.is-on .sv-step__link { color: #fff; background: var(--at-teal); box-shadow: none; }
 
 /* ---------- preview banner (not for production) ---------- */
@@ -135,8 +135,8 @@
   .sv-map__base .sv-map__name { font-size: 15px; }
   .sv-flow__box { border-radius: 28px; padding: 26px 18px; }
   .sv-flow__head .at-btn { width: calc(100% - 8px); justify-content: center; }
-  .sv-flow__list { grid-template-columns: minmax(0, 1fr); grid-template-areas: "s1" "s2" "s3" "s4"; gap: 26px; }
-  .sv-step--1 .sv-step__link, .sv-step--2 .sv-step__link, .sv-step--3 .sv-step__link { top: auto; bottom: -28px; left: 50%; right: auto; inset-inline: auto; margin: 0 0 0 -15px; transform: rotate(90deg); }
+  .sv-flow__list { grid-template-columns: minmax(0, 1fr); grid-template-areas: "s1" "s2" "s3" "s4"; gap: 48px; }
+  .sv-step--1 .sv-step__link, .sv-step--2 .sv-step__link, .sv-step--3 .sv-step__link { top: auto; bottom: -39px; left: 50%; right: auto; inset-inline: auto; margin: 0 0 0 -15px; transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sv-eco *, .sv-flow * { animation: none !important; transition: none !important; }
