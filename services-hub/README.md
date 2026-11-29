@@ -37,3 +37,7 @@
    ```
 4. **داده هر خدمت:** متن، زیرخدمات (`points`)، برچسب‌های مدار (`tags`) و دکمه‌ها در `<script type="application/json" class="ahs-data">` هستند.
 5. **آدرس فست فارم:** `/services/render-farm/` است. در هیروی صفحه اصلی هم اصلاح شد.
+
+## نسخه‌ها
+- `index.html` + `services-hub.css`: **نسخه نهایی** (پالت پررنگ‌تر).
+- `previous.html` + `services-hub-prev.css`: نسخه قبلی با پالت کم‌رنگ، فقط برای مقایسه. منتقل نشود.
